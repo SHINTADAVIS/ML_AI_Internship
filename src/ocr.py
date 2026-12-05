@@ -60,7 +60,7 @@ def save_pdf(text, path="output.pdf"):
 
 def main():
     parser = argparse.ArgumentParser(description="Tesseract OCR pipeline")
-    parser.add_argument("--image", default="data/test_image.png")
+    parser.add_argument("--image", default="data/Test_image1.jpeg")
     parser.add_argument("--truth", default="HELLO WORLD THIS IS A TEST",
                         help="Ground-truth text for the accuracy check")
     parser.add_argument("--pdf", default="output.pdf")

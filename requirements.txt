@@ -2,4 +2,4 @@ opencv-python
 pytesseract
 Pillow
 numpy
-fpdf
+fpdf2

@@ -1,24 +1,22 @@
 """OCR pipeline: OpenCV preprocessing + Tesseract, with accuracy check and PDF export.
 
 Usage:
-    python ocr_pipeline.py --image data/test_image.png \
+    python ocr_.py --image data/test_image.png \
         --truth "HELLO WORLD THIS IS A TEST" --pdf output.pdf
 """
 import argparse
+import os
 from difflib import SequenceMatcher
 
 import cv2
 import pytesseract
-
-import os
-# Windows only; edit to your install path if needed
-if os.name == "nt":
-    pytesseract.pytesseract.tesseract_cmd = r"D:\tes\tesseract.exe"
-    
 from PIL import Image
 from fpdf import FPDF
 
-
+# Windows only; edit to your install path if needed
+if os.name == "nt" and os.path.exists(r"D:\tes\tesseract.exe"):
+    pytesseract.pytesseract.tesseract_cmd = r"D:\tes\tesseract.exe"
+    
 def preprocess(img_path):
     """Load an image and prepare it for OCR (the original file is never modified)."""
     img = cv2.imread(img_path)
